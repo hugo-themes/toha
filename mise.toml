@@ -85,6 +85,10 @@ description = "Run code linters"
 depends = ["install"]
 run = "npm run lint"
 
+[tasks.test-esbuild-environment]
+description = "Verify that staging legacy JavaScript uses production settings"
+run = "node --test tests/esbuild-environment.test.mjs"
+
 [tasks.test-urls]
 description = "Verify page and resource URLs in multilingual Hugo builds"
 run = "node --test tests/url-resolution.test.mjs"
@@ -130,4 +134,4 @@ run = "npm audit fix --force"
 [tasks.check]
 description = "Run build, lint, URL, and SEO regression tests"
 # This gives the AI a single 'truth' command to validate its work.
-depends = ["lint", "build", "test-urls", "test-seo", "test-pagination", "test-code-blocks", "test-skill-details", "test-scroll-snap", "test-portfolio-modern", "test-docs", "test-blog"]
+depends = ["lint", "build", "test-urls", "test-seo", "test-pagination", "test-code-blocks", "test-skill-details", "test-scroll-snap", "test-esbuild-environment", "test-portfolio-modern", "test-docs", "test-blog"]
