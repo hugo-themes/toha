@@ -140,3 +140,57 @@ X{{< text kind="sup" >}}n{{< /text >}} + Y{{< text kind="sup" >}}n{{< /text >}} 
 Press {{< text kind="kbd" >}}CTRL + ALT + Delete{{< /text >}} to end the session.
 
 Most {{< text kind="mark" >}}salamanders{{< /text >}} are nocturnal, and hunt for insects, worms, and other small creatures.
+
+## Configure code block previews and copying
+
+Code blocks have a compact language (or fence `title`) header automatically.
+Copying and folding are configured under `params.features.codeBlock`.
+Folding is an opt-in setting. Long blocks show a short
+preview followed by a “Show all” button; short blocks remain fully visible.
+
+```yaml
+params:
+  features:
+    codeBlock:
+      copyButton:
+        enable: true
+      folding:
+        enable: true
+        previewLines: 8
+```
+
+There is no enable/disable setting for the code block header. Folding defaults to
+`false`; `previewLines` must be a positive integer, with missing or invalid values
+using 8. Set `folding.enable: false` to show all code.
+
+`codeBlock.copyButton.enable` controls copying for both the panel and code outside
+it. An explicit new `copyButton` setting takes precedence, including `enable: false`.
+If `copyButton` is absent, the legacy `params.features.copyCodeButton` configuration
+is used unchanged. If neither setting is present, copying defaults to disabled. No extra Hugo or npm modules and no
+changes to your syntax-highlighting or line-number configuration are required.
+
+Copy always includes the complete original snippet, including lines outside the
+preview, without line numbers. The controls work with keyboard navigation and
+screen readers. Without JavaScript, and when printing, the complete code is shown.
+Other languages fall back to the English action labels until translated.
+
+When Hugo highlighting is enabled (the default), use fence attributes to title a
+block, change its preview size, or start it expanded:
+
+````markdown
+```go {title="main.go" data-max-lines=4 data-expand=true linenos=false}
+package main
+
+func main() {
+    println("Hello, Toha!")
+}
+```
+````
+
+`data-max-lines` overrides the preview size for that block. `data-expand=true` only
+changes its initial state; readers can still fold long blocks. Folding must be
+enabled in the site configuration. With `markup.highlight.codeFences: false`,
+global folding and copying still work, but Hugo discards custom fence attributes.
+The effective copy setting also controls code outside the panel, such as the Hugo
+`highlight` shortcode. Sites with a
+custom code-block render hook must adopt the panel markup in that hook to use it.
