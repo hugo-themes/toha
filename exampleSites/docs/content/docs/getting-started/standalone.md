@@ -32,12 +32,11 @@ curl --fail --silent --show-error --location --output create-toha-site.mjs \
 
 node create-toha-site.mjs "$LAYOUT" my-site "$TOHA_REF"
 cd my-site
-hugo mod npm pack
-npm install
 hugo server
 ```
 
-You can pass your own Go module path, such as `github.com/your-name/my-site`,
+The setup command creates the Hugo site, pins Toha, and installs the npm
+dependencies. You can pass your own Go module path, such as `github.com/your-name/my-site`,
 as the fourth argument to the generator. This identifies **your site**, not
 the Toha module.
 
@@ -57,3 +56,26 @@ This recipe opts **new** portfolio sites into the modern layout. Existing
 sites do not change their homepage or layout flags when you use the starter
 for a separate site. If you want a prefilled classic portfolio, use the
 [existing example-site starter](https://github.com/hugo-themes/toha-example-site).
+
+## Add Toha to an existing site
+
+Do not run the generator against an existing directory. Initialize a Hugo module
+only if your project does not already have a `go.mod`, then pin the theme before
+adding its import for the first time:
+
+```sh
+hugo mod init github.com/your-name/my-site  # Skip if go.mod already exists.
+hugo mod get "github.com/hugo-toha/toha/v4@${TOHA_REF}"
+```
+
+Add `github.com/hugo-toha/toha/v4` to the existing site's `module.imports`.
+Keep your own configuration and content. Follow the [docs layout setup]({{< relref "/docs/documentation/setup" >}}),
+[blog homepage guide]({{< relref "/docs/blog/homepage" >}}), or
+[portfolio layout settings](https://github.com/hugo-themes/toha/blob/main/docs/layouts.md#modern-portfolio-homepage)
+for the layout settings and required modern asset configuration.
+
+```sh
+hugo mod npm pack
+npm install
+hugo server
+```

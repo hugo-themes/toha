@@ -24,8 +24,7 @@ for layout in portfolio blog docs; do
       printf '%s: unexpected Go module replacement\n' "$layout" >&2
       exit 1
     fi
-    hugo mod npm pack
-    npm install --no-audit --no-fund
+    test -s package-lock.json
     hugo --gc --minify
     case "$layout" in
       portfolio)
