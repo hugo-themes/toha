@@ -1,27 +1,29 @@
 # Toha
 
-[![Build Status](https://img.shields.io/endpoint.svg?url=https%3A%2F%2Factions-badge.atrox.dev%2Fhugo-themes%2Ftoha%2Fbadge%3Fref%3Dmain&style=flat)](https://actions-badge.atrox.dev/hugo-themes/toha/goto?ref=main)
-![Repository Size](https://img.shields.io/github/repo-size/hugo-themes/toha)
-![Lines of Codes](https://img.shields.io/tokei/lines/github.com/hugo-themes/toha)
-![Contributor](https://img.shields.io/github/contributors/hugo-themes/toha)
-![Latest Release](https://img.shields.io/github/v/release/hugo-themes/toha?include_prereleases)
-![Last Commit](https://img.shields.io/github/last-commit/hugo-themes/toha)
-![Open Issues](https://img.shields.io/github/issues/hugo-themes/toha?color=important)
-![Open Pull Requests](https://img.shields.io/github/issues-pr/hugo-themes/toha?color=yellowgreen)
-![License](https://img.shields.io/github/license/hugo-themes/toha)
-![Security Headers](https://img.shields.io/security-headers?url=https%3A%2F%2Fhugo-themes.github.io%2F)
+[![Latest release](https://img.shields.io/github/v/release/hugo-themes/toha)](https://github.com/hugo-themes/toha/releases)
+[![MIT license](https://img.shields.io/github/license/hugo-themes/toha)](https://github.com/hugo-themes/toha/blob/main/LICENSE)
 
-A [Hugo](https://gohugo.io/) theme for a personal portfolio with minimalist design and responsiveness.
+Toha is one [Hugo](https://gohugo.io/) theme for **portfolios, blogs, and documentation**. Start with one layout or combine all three on the same site.
 
-![Thumbnail](https://raw.githubusercontent.com/hugo-themes/toha/main/images/screenshot.png)
+[Documentation](https://docs.hugo-themes.com/) · [Start a site](https://docs.hugo-themes.com/docs/getting-started/standalone/) · [Releases](https://github.com/hugo-themes/toha/releases)
 
-### Example Sites
-- **Portfolio:** https://portfolio.hugo-themes.com
-- **Blog:** https://blog.hugo-themes.com
-- **Docs:** https://docs.hugo-themes.com
+## Choose a layout
 
-### Documentation
-- **Documentation:** https://docs.hugo-themes.com
+| Portfolio | Blog | Documentation |
+| --- | --- | --- |
+| [![Modern portfolio homepage](https://raw.githubusercontent.com/hugo-themes/toha/main/images/tn.png)](https://portfolio.hugo-themes.com/) | [![Blog homepage with a list of recent posts](https://raw.githubusercontent.com/hugo-themes/toha/main/images/list.png)](https://blog.hugo-themes.com/) | [![Documentation with section navigation and a page outline](https://raw.githubusercontent.com/hugo-themes/toha/main/images/single.png)](https://docs.hugo-themes.com/) |
+| Present your work, experience, skills, and projects. | Publish posts with categories, series, and a reading layout. | Organize guides with a sidebar, search, and page outlines. |
+| [Demo](https://portfolio.hugo-themes.com/) · [Quickstart](https://docs.hugo-themes.com/docs/getting-started/standalone/#choose-a-layout-and-version) | [Demo](https://blog.hugo-themes.com/) · [Quickstart](https://docs.hugo-themes.com/docs/blog/homepage/) | [Demo](https://docs.hugo-themes.com/) · [Quickstart](https://docs.hugo-themes.com/docs/documentation/setup/) |
+
+The **classic portfolio remains the default**. The modern portfolio shown above is opt-in. The homepage choice is separate from the content you publish: for example, a portfolio homepage can sit alongside a blog and a docs section. See [layout selection and combinations](https://github.com/hugo-themes/toha/blob/main/docs/layouts.md#combining-layouts).
+
+## Get started
+
+- **New site:** Follow the [standalone quickstart](https://docs.hugo-themes.com/docs/getting-started/standalone/) to generate a portfolio, blog, or docs site pinned to an exact Toha version. It lists the tools you need.
+- **Existing Hugo site:** See [how to add Toha manually](https://docs.hugo-themes.com/docs/getting-started/standalone/#add-toha-to-an-existing-site) for the module and layout setup.
+- **Classic portfolio:** Fork the [prefilled classic starter](https://github.com/hugo-themes/toha-example-site) and replace the example data.
+
+The demos track `main`. For features not yet in a release, use the full commit SHA in the standalone guide; otherwise use a [release tag](https://github.com/hugo-themes/toha/releases) that includes the layout you want.
 
 ## Features
 
@@ -46,7 +48,7 @@ A [Hugo](https://gohugo.io/) theme for a personal portfolio with minimalist desi
   - [Utterances](https://utteranc.es/)
   - [Giscus](https://giscus.app/)
 
-For more details about the features please visit [here](https://toha-docs.netlify.app/posts/features/).
+See the [feature overview](https://docs.hugo-themes.com/docs/features/) for details.
 
 ## Skill details
 
@@ -169,106 +171,11 @@ custom code-block render hook must adopt the panel markup in that hook to use it
 - Nederlands
 - Hebrew
 
-To know more about how to translate your site, please visit [here](https://toha-docs.netlify.app/posts/translation/). Follow, the data and post format from this [example site](https://github.com/hugo-themes/toha-example-site).
-
-## Screenshots
-
-Here are few screenshots from the [example site](https://toha-example-site.netlify.app).
-
-##### Home Page Sections
-
-![Home Page Sections](https://raw.githubusercontent.com/hugo-themes/toha/main/images/about.png)
-
-##### List Page
-
-![List Page](https://raw.githubusercontent.com/hugo-themes/toha/main/images/list.png)
-
-##### Reading Page
-
-![Reading Page](https://raw.githubusercontent.com/hugo-themes/toha/main/images/single.png)
-
-## Requirements
-
-- Hugo Version 0.163.0 (extended) or higher
-- [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) (installed by `mise install` for this repository)
-- Go language 1.19 or higher (require for hugo modules)
-- Node version v18.x or later and npm 8.x or later.
-
-## Usage
-
-Start a modern portfolio, blog, or docs site using the [release-pinned standalone recipes](https://docs.hugo-themes.com/docs/getting-started/standalone/). Use a release that includes the recipes. For a prefilled classic portfolio, fork [toha-example-site](https://github.com/hugo-themes/toha-example-site) and replace the sample data.
-
-If you want to start from scratch, then follow these steps:
-
-##### 1. Initialize Hugo module on you repo
-
-At first, initialize [Hugo modules](https://gohugo.io/hugo-modules/) in your repo. This will create a `go.mod` file.
-
-```bash
-hugo mod init github.com/<your username>/<your repo name>
-```
-
-##### 2. Add this theme as your module dependency
-
-Now, in your `hugo.yaml` file, add a `module` section.
-
-```yaml
-# Use Hugo modules to add theme
-module:
-  imports:
-    - path: github.com/hugo-toha/toha/v4
-```
-
-Check this sample [hugo.yaml](https://github.com/hugo-toha/hugo-toha.github.io/blob/main/hugo.yaml) for further reference.
-
-##### 3. Update your module
-
-Now, run this command to load this theme as your module.
-
-```bash
-hugo mod tidy
-```
-
-#### Running Locally
-
-Now, you can run your hugo site locally with the following steps:
-
-##### 1. Generate node dependency configuration
-
-Now run the following command to generate node dependency configuration. This will create the a `package.json` file in you repo.
-
-```bash
-hugo mod npm pack
-```
-
-##### 2. Install dependencies
-
-Install the node dependencies using following command:
-
-```bash
-npm install
-```
-
-##### 3. Run your site
-
-Now, run you site locally using following command.
-
-```bash
-hugo server -w
-```
-
-When you run your site for first time, it will start with the default parameters. It should look similar to the [example site](https://toha-example-site.netlify.app). However, it will not have any sections in the homepage as we haven't configured them yet. You can configure your site by following the guides from [here](https://toha-docs.netlify.app/posts/configuration/).
+See the [translation guide](https://docs.hugo-themes.com/docs/translation/) for localized content and data.
 
 ## Shortcodes
 
-Here, are some handy shortcodes you can use with this theme.
-
-- [Alert](https://toha-docs.netlify.app/posts/shortcodes/#alert)
-- [Image](https://toha-docs.netlify.app/posts/shortcodes/#image)
-- [Split](https://toha-docs.netlify.app/posts/shortcodes/#split)
-- [Vertical Space](https://toha-docs.netlify.app/posts/shortcodes/#vertical-space)
-- [Video](https://toha-docs.netlify.app/posts/shortcodes/#video)
-- [Mermaid](https://toha-example-site.netlify.app/posts/shortcodes/#mermaid)
+See the [shortcode reference](https://docs.hugo-themes.com/docs/shortcodes/) for usage and examples, including alerts, images, video, and Mermaid diagrams.
 
 ## Contributing
 
@@ -323,7 +230,7 @@ For the opt-in docs layout and shared component gallery, run:
 mise run docs
 ```
 
-Its content and configuration live in `exampleSites/docs/`. See [modern components and layouts](docs/components.md) for component contracts, layout selection, and the modern/legacy asset boundary. `mise run build-docs` builds this example for production.
+Its content and configuration live in `exampleSites/docs/`. See [modern components and layouts](https://github.com/hugo-themes/toha/blob/main/docs/components.md) for component contracts, layout selection, and the modern/legacy asset boundary. `mise run build-docs` builds this example for production.
 
 For the modern blog homepage with a hero, topic previews, and shared search dialog, run:
 
@@ -331,7 +238,7 @@ For the modern blog homepage with a hero, topic previews, and shared search dial
 mise run blog
 ```
 
-Its content and configuration live in `exampleSites/blog/`. Use `mise run build-blog` for a production build. See [choosing a homepage](docs/layouts.md) for blog configuration and combining blog, docs, and portfolio pages.
+Its content and configuration live in `exampleSites/blog/`. Use `mise run build-blog` for a production build. See [choosing a homepage](https://github.com/hugo-themes/toha/blob/main/docs/layouts.md) for blog configuration and combining blog, docs, and portfolio pages.
 
 `mise run example-portfolio` and `mise run example-site` remain aliases for the portfolio development server. Use `mise run build-portfolio` to build the portfolio example, or `mise run build` to build all example sites. `mise run check` runs the example builds, lint, and regression tests.
 
