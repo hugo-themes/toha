@@ -1,0 +1,4 @@
+{{- $target := site.GetPage . -}}
+{{- if not $target }}{{ $target = hugo.Sites.Default.GetPage . }}{{ end -}}
+{{- if not $target }}{{ errorf "docs home: could not resolve path %q" . }}{{ end -}}
+{{- return $target -}}
