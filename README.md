@@ -1,7 +1,9 @@
-# Toha
+<h1 align="center">Toha</h1>
 
-[![Latest release](https://img.shields.io/github/v/release/hugo-themes/toha)](https://github.com/hugo-themes/toha/releases)
-[![MIT license](https://img.shields.io/github/license/hugo-themes/toha)](https://github.com/hugo-themes/toha/blob/main/LICENSE)
+<p align="center">
+  <a href="https://github.com/hugo-themes/toha/releases"><img src="https://img.shields.io/github/v/release/hugo-themes/toha" alt="Latest release"></a>
+  <a href="https://github.com/hugo-themes/toha/blob/main/LICENSE"><img src="https://img.shields.io/github/license/hugo-themes/toha" alt="MIT license"></a>
+</p>
 
 One [Hugo](https://gohugo.io/) theme for **portfolios, blogs, and documentation**. Use one layout or combine them on the same site.
 
