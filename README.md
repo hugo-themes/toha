@@ -196,7 +196,7 @@ Here are few screenshots from the [example site](https://toha-example-site.netli
 
 ## Usage
 
-The easiest way to use this theme is to fork [toha-example-site](https://github.com/hugo-themes/toha-example-site) sample repo.Then change the configurations according to your need.
+Start a modern portfolio, blog, or docs site using the [release-pinned standalone recipes](https://docs.hugo-themes.com/docs/getting-started/standalone/). Use a release that includes the recipes. For a prefilled classic portfolio, fork [toha-example-site](https://github.com/hugo-themes/toha-example-site) and replace the sample data.
 
 If you want to start from scratch, then follow these steps:
 

@@ -9,6 +9,8 @@ aliases:
   - /docs/quickstart/
 ---
 
+To build your own portfolio, blog, or docs site, [start a standalone site]({{< relref "/docs/getting-started/standalone" >}}). The steps below are for working on Toha itself.
+
 ## Run the examples
 
 Install [mise](https://mise.jdx.dev/getting-started.html), then clone the theme repository:
