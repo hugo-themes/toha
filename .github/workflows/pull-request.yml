@@ -28,6 +28,7 @@ jobs:
           mise run test-docs
           mise run test-blog
           mise run build
+          node scripts/check-demo-urls.mjs
 
   # Run linter
   lint:
