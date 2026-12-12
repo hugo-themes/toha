@@ -61,6 +61,21 @@ test('official docs preserve every imported route, translation, resource, and mo
       assert.doesNotMatch(build.stdout + build.stderr, /WARN|ERROR/)
       const prefix = new URL(base).pathname
       const localTargets = new Set()
+      for (const locale of ['', '/fr', '/es']) {
+        const homepage = html(`${locale}/`)
+        assert.doesNotMatch(homepage, /docs-sidebar|docs-desktop-toc/)
+        assert.match(homepage, /data-docs-search-index=/)
+        assert.match(homepage, /styles\/modern\/main\.[a-f0-9]+\.css/)
+        assert.equal([...homepage.matchAll(/<h1\b/g)].length, 1)
+        const links = [...homepage.matchAll(/<a data-docs-home-path href="?([^\s">]+)/g)].map(([, href]) => href)
+        assert.deepEqual(links, [
+          `${prefix}docs/getting-started/standalone/`,
+          `${prefix}${locale ? locale.slice(1) + '/' : ''}docs/getting-started/theme-update/`,
+          `${prefix}${locale ? locale.slice(1) + '/' : ''}docs/`
+        ])
+        for (const link of links) assert.ok(existsSync(join(directory, 'public', link.slice(prefix.length), 'index.html')), link)
+        if (locale) assert.match(homepage, /hreflang=en/)
+      }
       for (const page of ledger.pages) {
         const content = html(page.url)
         assert.match(content, /styles\/modern\/main\.[a-f0-9]+\.css/)

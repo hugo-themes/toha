@@ -1,0 +1,56 @@
+{{/* This landing page belongs to Toha's docs example, not the reusable docs layout. */ -}}
+{{- $defaultLanguage := hugo.Sites.Default -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale | default .Site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ .Description }}">
+  <title>{{ .Title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ partial "opengraph.html" . }}
+  {{ partial "robots.html" . }}
+  {{ partial "structured-data.html" . }}
+  {{ partial "analytics.html" . }}
+  {{ with resources.Get "scripts/modern/theme-init.js" }}<script>{{ .Content | safeJS }}</script>{{ end }}
+  {{ with (templates.Defer (dict "key" "toha-modern-css")) }}{{ partial "docs/assets.html" . }}{{ end }}
+  {{ partial "modern/scripts.html" (dict "search" .Site.Params.features.docs.search.enable) }}
+</head>
+<body class="docs-page min-h-screen bg-background text-foreground antialiased" x-data="docsShell">
+  <a class="docs-skip-link" href="#main-content">{{ i18n "docs_skip_content" }}</a>
+  {{ partial "modern/header.html" (dict "page" . "searchMarkup" (partial "docs/search.html" .) "navigationLabel" (i18n "docs_navigation")) }}
+  <main id="main-content" class="mx-auto w-full max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20 lg:px-10 lg:pt-24" tabindex="-1">
+    <header class="max-w-3xl">
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{{ .Title }}</h1>
+      <p class="mt-4 text-lg leading-8 text-muted-foreground sm:text-xl">{{ .Description }}</p>
+    </header>
+
+    <nav class="mt-9 sm:mt-12" aria-label="{{ .Params.pathsLabel }}">
+      <ul class="grid list-none gap-4 md:grid-cols-3">
+        {{ range .Params.paths }}
+          {{ $target := site.GetPage .page }}
+          {{ $fallback := not $target }}
+          {{ if $fallback }}{{ $target = $defaultLanguage.GetPage .page }}{{ end }}
+          {{ if not $target }}{{ errorf "docs home: could not resolve path %q" .page }}{{ end }}
+          <li>
+            <a data-docs-home-path href="{{ $target.RelPermalink }}"{{ if $fallback }} hreflang="{{ $target.Language.Lang }}"{{ end }} class="group flex h-full flex-col rounded-xl border {{ if .primary }}border-primary/35 bg-primary/5{{ else }}border-border bg-surface{{ end }} p-5 transition-colors hover:border-primary/60 hover:bg-muted sm:p-6">
+              <span class="flex size-10 items-center justify-center rounded-lg bg-muted text-link">
+                {{ partial "components/icon.html" (dict "name" .icon "class" "size-5") }}
+              </span>
+              <span class="mt-4 flex items-center justify-between gap-3 text-lg font-semibold tracking-tight">
+                {{ .title }}
+                {{ partial "components/icon.html" (dict "name" "arrow-right" "class" "size-4 shrink-0 text-link") }}
+              </span>
+              <span class="mt-2 text-sm leading-6 text-muted-foreground">{{ .description }}{{ if $fallback }} <span>({{ $.Params.fallbackLabel }})</span>{{ end }}</span>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </nav>
+    <p class="mt-9 border-t border-border pt-5 text-sm text-muted-foreground">
+      {{ .Params.showcasePrompt }}
+      <a class="ml-1 font-medium text-link underline decoration-border underline-offset-4 hover:decoration-current" href="https://hugo-themes.com/">{{ .Params.showcaseLabel }}</a>
+    </p>
+  </main>
+</body>
+</html>
