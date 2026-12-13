@@ -1,0 +1,110 @@
+{{/* This landing page belongs to Toha's docs example, not the reusable docs layout. */ -}}
+{{- $home := .Params.landing -}}
+{{- $start := partial "docs-home/target.html" "/docs/getting-started/standalone" -}}
+{{- $root := partial "docs/root.html" . -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale | default .Site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ .Description }}">
+  <title>{{ .Title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ partial "opengraph.html" . }}
+  {{ partial "robots.html" . }}
+  {{ partial "structured-data.html" . }}
+  {{ partial "analytics.html" . }}
+  {{ with resources.Get "scripts/modern/theme-init.js" }}<script>{{ .Content | safeJS }}</script>{{ end }}
+  {{ with (templates.Defer (dict "key" "toha-modern-css")) }}{{ partial "docs/assets.html" . }}{{ end }}
+  {{ with resources.Get "styles/docs-homepage.css" | resources.Minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{ end }}
+  {{ partial "modern/scripts.html" (dict "search" .Site.Params.features.docs.search.enable) }}
+</head>
+<body class="docs-page min-h-screen bg-background text-foreground antialiased" x-data="docsShell">
+  <a class="docs-skip-link" href="#main-content">{{ i18n "docs_skip_content" }}</a>
+  {{ partial "modern/header.html" (dict "page" . "searchMarkup" (partial "docs/search.html" .) "navigationLabel" (i18n "docs_navigation")) }}
+  <main id="main-content" tabindex="-1">
+    <section class="docs-home-cover relative px-5 py-13 text-center text-white sm:px-8 sm:py-17" aria-labelledby="docs-home-title">
+      {{ with resources.Get "images/default-background.jpg" }}
+        {{ $cover := .Fill "1600x620 webp q75" }}
+        <img src="{{ $cover.RelPermalink }}" alt="" width="{{ $cover.Width }}" height="{{ $cover.Height }}" fetchpriority="high" class="absolute inset-0 -z-10 size-full object-cover">
+      {{ end }}
+      <div class="mx-auto max-w-3xl">
+        <h1 id="docs-home-title" class="text-4xl font-semibold tracking-tight sm:text-5xl">{{ .Title }}</h1>
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg">{{ .Description }}</p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <a data-docs-home-link class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline-white" href="{{ $start.RelPermalink }}"{{ if ne $start.Language.Lang .Language.Lang }} hreflang="{{ $start.Language.Lang }}"{{ end }}>
+            {{ $home.start }}{{ if ne $start.Language.Lang .Language.Lang }} <span class="text-xs font-normal">({{ $home.fallback }})</span>{{ end }}
+            {{ partial "components/icon.html" (dict "name" "arrow-right") }}
+          </a>
+          {{ if .Site.Params.features.docs.search.enable }}
+          <button data-docs-home-search hidden type="button" aria-haspopup="dialog" aria-controls="docs-search-dialog" class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 text-sm font-medium text-white hover:bg-white/20 focus-visible:outline-white">
+            {{ partial "components/icon.html" (dict "name" "search") }}{{ $home.search }}
+          </button>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto w-full max-w-6xl space-y-10 px-5 py-9 sm:px-8 lg:px-10">
+      <section aria-labelledby="docs-home-layouts">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="docs-home-layouts" class="text-xl font-semibold tracking-tight">{{ $home.layoutsTitle }}</h2>
+          <a data-docs-home-link href="{{ $root.RelPermalink }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-link hover:underline">{{ $home.browse }} {{ partial "components/icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+        </div>
+        <div class="mt-4 grid gap-4 md:grid-cols-3">
+          {{ range $home.layouts }}
+          {{ $target := partial "docs-home/target.html" .page }}
+          {{ $image := resources.Get .image }}
+          {{ if not $image }}{{ errorf "docs home: could not find layout preview %q" .image }}{{ end }}
+          {{ $preview := $image.Resize "720x webp q84" }}
+          <article>
+            <a data-docs-home-link href="{{ $target.RelPermalink }}"{{ if ne $target.Language.Lang $.Language.Lang }} hreflang="{{ $target.Language.Lang }}"{{ end }} class="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-primary/60">
+              <img data-docs-layout-preview src="{{ $preview.RelPermalink }}" alt="" width="{{ $preview.Width }}" height="{{ $preview.Height }}" loading="lazy" class="w-full border-b border-border">
+              <div class="flex grow flex-col p-5">
+                <h3 class="text-lg font-semibold tracking-tight">{{ .title }}</h3>
+                <p class="mt-1.5 mb-4 text-sm leading-6 text-muted-foreground">{{ .description }}</p>
+                <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-link group-hover:underline">
+                  {{ $home.layoutLink }}{{ if ne $target.Language.Lang $.Language.Lang }} <span class="text-xs font-normal">({{ $home.fallback }})</span>{{ end }}
+                  {{ partial "components/icon.html" (dict "name" "arrow-right" "class" "size-4") }}
+                </span>
+              </div>
+            </a>
+          </article>
+          {{ end }}
+        </div>
+      </section>
+
+      <section aria-labelledby="docs-home-tasks">
+        <h2 id="docs-home-tasks" class="text-xl font-semibold tracking-tight">{{ $home.tasksTitle }}</h2>
+        <ul class="mt-3 grid gap-x-7 sm:grid-cols-2">
+          {{ range $home.tasks }}
+          {{ $target := partial "docs-home/target.html" .page }}
+          <li class="border-b border-border">
+            <a data-docs-home-link href="{{ $target.RelPermalink }}"{{ if ne $target.Language.Lang $.Language.Lang }} hreflang="{{ $target.Language.Lang }}"{{ end }} class="group flex min-h-16 items-center gap-3 py-3">
+              {{ partial "components/icon.html" (dict "name" .icon "class" "size-5 shrink-0 text-link") }}
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-semibold text-foreground group-hover:text-link">{{ .title }}{{ if ne $target.Language.Lang $.Language.Lang }} <span class="text-xs font-normal">({{ $home.fallback }})</span>{{ end }}</span>
+                <span class="mt-0.5 block text-sm text-muted-foreground">{{ .description }}</span>
+              </span>
+              {{ partial "components/icon.html" (dict "name" "chevron" "class" "size-4 shrink-0 text-muted-foreground") }}
+            </a>
+          </li>
+          {{ end }}
+        </ul>
+      </section>
+
+      <p class="text-sm text-muted-foreground">
+        {{ $home.showcasePrompt }}
+        <a class="font-medium text-link underline decoration-border underline-offset-4 hover:decoration-current" href="https://hugo-themes.com/">{{ $home.showcaseLabel }}</a>
+      </p>
+    </div>
+  </main>
+  {{ if .Site.Params.features.docs.search.enable }}
+  {{ with resources.Get "scripts/docs-homepage.js" | resources.Minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{ end }}
+  {{ end }}
+</body>
+</html>

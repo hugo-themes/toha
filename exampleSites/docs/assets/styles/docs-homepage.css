@@ -1,0 +1,13 @@
+/* The example shares the blog cover asset while using a cooler shade for docs. */
+.docs-home-cover {
+  background-color: #111a35;
+  isolation: isolate;
+}
+
+.docs-home-cover::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(120deg, rgb(13 26 55 / 86%), rgb(16 26 53 / 68%));
+  content: "";
+}

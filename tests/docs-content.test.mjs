@@ -61,6 +61,38 @@ test('official docs preserve every imported route, translation, resource, and mo
       assert.doesNotMatch(build.stdout + build.stderr, /WARN|ERROR/)
       const prefix = new URL(base).pathname
       const localTargets = new Set()
+      for (const locale of ['', 'fr/', 'es/']) {
+        const homepage = html(`/${locale}`)
+        assert.doesNotMatch(homepage, /docs-sidebar|docs-desktop-toc/)
+        assert.match(homepage, /data-docs-search-index=/)
+        assert.match(homepage, /styles\/modern\/main\.[a-f0-9]+\.css/)
+        assert.match(homepage, /docs-homepage\.min\.[a-f0-9]+\.js/)
+        assert.match(homepage, /data-docs-home-search hidden/)
+        assert.equal([...homepage.matchAll(/<h1\b/g)].length, 1)
+        const links = [...homepage.matchAll(/<a data-docs-home-link[^>]*? href="?([^\s">]+)/g)].map(([, href]) => href)
+        assert.equal(links.length, 9)
+        assert.match(homepage, /default-background[^"\s]*\.webp/)
+        assert.equal(new Set(links).size, links.length)
+        for (const path of [
+          'docs/getting-started/standalone/', `${locale}docs/`,
+          `${locale}docs/portfolio/`, `${locale}docs/blog/`,
+          `${locale}docs/documentation/`, `${locale}docs/getting-started/theme-update/`
+        ]) assert.ok(links.includes(prefix + path), path)
+        for (const link of links) {
+          const [path, anchor] = link.split('#')
+          const target = join(directory, 'public', path.slice(prefix.length), 'index.html')
+          assert.ok(existsSync(target), link)
+          if (anchor) assert.match(readFileSync(target, 'utf8'), new RegExp(`id="?${anchor}(?:[" >])`))
+        }
+        const previews = [...homepage.matchAll(/<img data-docs-layout-preview src="?([^\s">]+)/g)].map(([, href]) => href)
+        assert.equal(previews.length, 3)
+        assert.equal(new Set(previews).size, 3)
+        for (const preview of previews) {
+          assert.match(preview, /\.webp$/)
+          assert.ok(existsSync(join(directory, 'public', preview.slice(prefix.length))), preview)
+        }
+        if (locale) assert.match(homepage, /hreflang=en/)
+      }
       for (const page of ledger.pages) {
         const content = html(page.url)
         assert.match(content, /styles\/modern\/main\.[a-f0-9]+\.css/)
