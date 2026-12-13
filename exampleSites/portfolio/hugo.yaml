@@ -256,6 +256,15 @@ params:
         #   # Optional configuration
         #   options:
         #     # Add any PostHog initialization options here
+        # # A7s Analytics (A7s.ai)
+        # a7s:
+        #   siteKey: <your A7s.ai site key>
+        #   # Optional configuration
+        #   # scriptUrl: https://a7s.ai/js/a7s-privacy.js # Defaults to https://a7s.ai/js/a7s.js; also supports first-party proxy paths
+        #   # apiUrl: /api/event # Optional first-party proxy event endpoint
+        #   # cookieless: true # Store nothing in browser storage (pair with the site Cookieless setting)
+        #   # urlPrivacy: standard # Privacy scripts only: standard | strict
+        #   # referrerPolicy: no-referrer
 
     # Enable "Support" Link
     support:
