@@ -50,6 +50,18 @@
             {{ with .posthog }}
             <!-- PostHog analytics loaded via JavaScript module -->
             {{ end }}
+
+            {{ with .a7s }}
+                {{ $siteKey := strings.TrimSpace (printf "%v" (or .siteKey "")) }}
+                {{ if $siteKey }}
+                    {{ $scriptUrl := strings.TrimSpace (printf "%v" (or .scriptUrl "")) }}
+                    {{ $apiUrl := strings.TrimSpace (printf "%v" (or .apiUrl "")) }}
+                    {{ $urlPrivacy := strings.TrimSpace (printf "%v" (or .urlPrivacy "")) }}
+                    {{ $referrerPolicy := strings.TrimSpace (printf "%v" (or .referrerPolicy "")) }}
+                    <!-- A7s Analytics (A7s.ai) -->
+                    <script defer src="{{ or $scriptUrl "https://a7s.ai/js/a7s.js" }}" data-site="{{ $siteKey }}"{{- with $apiUrl }} data-api="{{ . }}"{{- end }}{{- if eq .cookieless true }} data-cookieless="true"{{- end }}{{- with $urlPrivacy }} data-url-privacy="{{ . }}"{{- end }}{{- with $referrerPolicy }} referrerpolicy="{{ . }}"{{- end }}></script>
+                {{ end }}
+            {{ end }}
         {{ end }}
     {{ end }}
 {{ end }}

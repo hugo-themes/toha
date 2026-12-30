@@ -19,6 +19,7 @@ This theme has built in support for various analytic tools. Currently, it suppor
 - [Matomo](https://matomo.org/)
 - [Umami](https://umami.is/)
 - [statcounter](https://statcounter.com)
+- [A7s Analytics (A7s.ai)](https://a7s.ai)
 
 For a complete list of supported analytics, please refer the sample [hugo.yaml](https://github.com/hugo-themes/toha/blob/main/exampleSites/portfolio/hugo.yaml) file.
 
@@ -130,3 +131,34 @@ analytics:
     invisible: 1
 ```
 where `project` is the project id, and `security` is the security id from statcounter, and `invisible` tells the code whether or not to display the hit-counter on your page. `0` is visible, `1` is invisible. Invisible is suggested.
+
+### A7s Analytics (A7s.ai)
+
+[A7s Analytics (A7s.ai)](https://a7s.ai) provides lightweight web analytics via a single deferred script tag. To enable it in production builds, add the `a7s` configuration under `params.features.analytics.services` in your `hugo.yaml` file:
+
+```yaml
+analytics:
+  enable: true
+  services:
+    # A7s Analytics (A7s.ai)
+    a7s:
+      siteKey: <your A7s.ai site key>
+```
+
+You can optionally configure privacy controls or a first-party proxy:
+
+```yaml
+analytics:
+  enable: true
+  services:
+    # A7s Analytics (A7s.ai)
+    a7s:
+      siteKey: <your A7s.ai site key>
+      scriptUrl: https://a7s.ai/js/a7s-privacy.js # Defaults to https://a7s.ai/js/a7s.js; also supports first-party proxy paths such as /js/a7s-privacy.js
+      apiUrl: /api/event # Optional first-party proxy event endpoint
+      cookieless: true # Store nothing in browser storage (pair with the site Cookieless setting)
+      urlPrivacy: standard # standard or strict; only takes effect with a privacy script such as a7s-privacy.js
+      referrerPolicy: no-referrer
+```
+
+Note that `urlPrivacy` (`standard` or `strict`) only takes effect when `scriptUrl` points to a privacy script such as `https://a7s.ai/js/a7s-privacy.js` (or your proxied copy of it). For full attribute and proxy details, see the [A7s.ai script documentation](https://a7s.ai/docs/script) and [privacy options](https://a7s.ai/docs/privacy-options).
